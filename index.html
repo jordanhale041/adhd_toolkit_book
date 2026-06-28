@@ -26,12 +26,12 @@ li:before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;bor
 .btn-primary{display:inline-block;padding:16px 26px;font-size:16px;font-weight:bold;color:#fff;background:#D9772E;border:none;border-radius:10px;white-space:nowrap;cursor:pointer;text-decoration:none;box-shadow:0 6px 16px rgba(217,119,46,.35)}
 .btn-primary:hover{background:#c4691f}
 .trust{font-size:13.5px;color:#6b7b82;max-width:520px}
-.msg{display:none;max-width:520px;padding:22px 22px;border-radius:10px;font-size:16px;line-height:1.55;margin-bottom:14px}
-#eo-success{background:#e7f1ec;border:1.5px solid #2C5C63;color:#1f4a44}
-#eo-success .s-title{font-family:Georgia,serif;font-size:21px;font-weight:bold;color:#2C5C63;margin-bottom:8px}
-#eo-success .dl{margin:16px 0 6px}
-#eo-success .small{font-size:13.5px;color:#54707a;margin-top:10px}
-#eo-error{background:#fdeee6;border:1.5px solid #C76A28;color:#9b5418}
+.msg{display:none;max-width:520px;padding:22px;border-radius:10px;font-size:16px;line-height:1.55;margin-bottom:14px}
+#ok{background:#e7f1ec;border:1.5px solid #2C5C63;color:#1f4a44}
+#ok .t{font-family:Georgia,serif;font-size:21px;font-weight:bold;color:#2C5C63;margin-bottom:8px}
+#ok .dl{margin-top:16px}
+#ok .small{font-size:13.5px;color:#54707a;margin-top:10px}
+#err{background:#fdeee6;border:1.5px solid #C76A28;color:#9b5418}
 .hp{position:absolute;left:-5000px;top:-5000px;width:1px;height:1px;overflow:hidden}
 .foot{text-align:center;color:#9aa9a2;font-size:13px;margin-top:54px;border-top:1px solid #e6dcc4;padding-top:22px}
 @media (max-width:760px){
@@ -60,19 +60,19 @@ li:before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;bor
         <li>The one-page quick-start checklist</li>
       </ul>
 
-      <div id="eo-success" class="msg">
-        <div class="s-title">You&rsquo;re in.</div>
-        Your toolkit is ready. Click below to grab it now, and we&rsquo;ve emailed you a copy too so you always have the link.
+      <div id="ok" class="msg">
+        <div class="t">You&rsquo;re in.</div>
+        Your toolkit is ready. Grab it below.
         <div class="dl"><a class="btn-primary" href="https://drive.google.com/uc?export=download&id=15V_LhshJKyx1kf1lefbZkzw8EuBgLRje" target="_blank" rel="noopener">Download the toolkit</a></div>
-        <div class="small">If the email doesn&rsquo;t show up in a few minutes, check your spam or promotions folder.</div>
+        <div class="small">Tip: start with the check-in card and the account worksheet. Add the rest when you&rsquo;re ready.</div>
       </div>
-      <div id="eo-error" class="msg">That doesn&rsquo;t look like a valid email. Mind trying again?</div>
+      <div id="err" class="msg">That doesn&rsquo;t look like a valid email. Mind trying again?</div>
 
-      <div id="eo-form-wrap">
-        <form class="form" action="https://eomail5.com/form/b83621e6-702d-11f1-acf4-8fea50e3ba2b" method="post" target="eo_sink" onsubmit="return eoSubmit(event)">
-          <input type="email" id="field_0" name="field_0" placeholder="your@email.com" required aria-label="Email address">
+      <div id="formwrap">
+        <form class="form" action="https://n8n.nirvaanrohira.xyz/webhook/email_collector" method="post" target="sink" onsubmit="return go(event)">
+          <input type="email" id="email" name="email" placeholder="your@email.com" required aria-label="Email address">
           <button type="submit" class="btn-primary">Send me the toolkit</button>
-          <div class="hp" aria-hidden="true"><input type="text" name="hpc4b27b6e-eb38-11e9-be00-06b4694bee2a" tabindex="-1" autocomplete="nope"></div>
+          <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
         </form>
         <p class="trust">No spam, ever. Just the toolkit, and the occasional note when there&rsquo;s something genuinely useful. Unsubscribe anytime.</p>
       </div>
@@ -81,18 +81,18 @@ li:before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;bor
   <div class="foot">Your Brain Isn&rsquo;t Broken, Your Budget Is &nbsp;&bull;&nbsp; Jordan Hale</div>
 </div>
 
-<iframe name="eo_sink" style="display:none" title="hidden"></iframe>
+<iframe name="sink" style="display:none" title="hidden"></iframe>
 <script>
-function eoSubmit(e){
-  var email=(document.getElementById('field_0').value||'').trim();
+function go(e){
+  var email=(document.getElementById('email').value||'').trim();
   var ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
-  if(!ok){ document.getElementById('eo-error').style.display='block'; return false; }
-  document.getElementById('eo-error').style.display='none';
+  if(!ok){ document.getElementById('err').style.display='block'; return false; }
+  document.getElementById('err').style.display='none';
   setTimeout(function(){
-    document.getElementById('eo-form-wrap').style.display='none';
-    document.getElementById('eo-success').style.display='block';
+    document.getElementById('formwrap').style.display='none';
+    document.getElementById('ok').style.display='block';
   }, 350);
-  return true;
+  return true; // let the POST reach the n8n webhook via the hidden iframe
 }
 </script>
 </body>
